@@ -80,8 +80,11 @@ RUN echo 'export NVM_DIR="$HOME/.nvm"' >> /home/www/.bashrc && \
 # Set the working directory
 WORKDIR /var/www
 
+# Garante que .bash_aliases seja carregado automaticamente
+RUN echo "if [ -f ~/.bash_aliases ]; then . ~/.bash_aliases; fi" >> /home/www/.bashrc
+
 # Override the entrypoint to avoid the default php entrypoint
 ENTRYPOINT []
 
 # Default command to keep the container running
-CMD ["bash"]
+CMD ["bash", "-l"]

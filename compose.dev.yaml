@@ -67,6 +67,7 @@ services:
       - .env
     volumes:
       - ./:/var/www
+      - ./docker/development/aliases/my_aliases.sh:/home/www/.bash_aliases:ro
     networks:
       - laravel-development
 

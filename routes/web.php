@@ -32,10 +32,10 @@ Route::get('/health', function () {
         if ($value === 'OK') {
             $status['redis'] = 'OK';
         } else {
-            $status['redis'] = 'Error';
+            $status['redis'] = 'Error from try';
         }
     } catch (\Exception $e) {
-        $status['redis'] = 'Error';
+        $status['redis'] = 'Error from catch';
     }
 
     // Check Storage Access
