@@ -3,7 +3,7 @@
 use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
-test('user can get list of tasks', function () {
+test('guest can get list of tasks', function () {
     //Arrange
     \App\Models\Task::factory()->count(3)->create();
 
@@ -20,7 +20,7 @@ test('user can get list of tasks', function () {
     ]);
 });
 
-test('user can get single task', function () {
+test('guest can get single task', function () {
     // Arrange
     $task = \App\Models\Task::factory()->create();
 
@@ -41,7 +41,7 @@ test('user can get single task', function () {
     ]);
 });
 
-test('user can create task', function () {
+test('guest can create task', function () {
     $response = $this->postJson('/api/v1/tasks', [
         'name' => 'Test task',
     ]);
@@ -54,7 +54,7 @@ test('user can create task', function () {
     ]);
 });
 
-test('user cannot create invalid task', function () {
+test('guest cannot create invalid task', function () {
     $response = $this->postJson('/api/v1/tasks', [
        'name' => '',
     ]);
@@ -63,7 +63,7 @@ test('user cannot create invalid task', function () {
     $response->assertJsonValidationErrors('name');
 });
 
-test('user can update task', function () {
+test('guest can update task', function () {
     $task = \App\Models\Task::factory()->create();
     $response = $this->putJson('/api/v1/tasks/'.$task->id, [
         'name' => 'Updated task',
@@ -74,7 +74,7 @@ test('user can update task', function () {
     ]);
 });
 
-test('user cannot update task with invalid data', function () {
+test('guest cannot update task with invalid data', function () {
     $task = \App\Models\Task::factory()->create();
     $response = $this->putJson('/api/v1/tasks/'.$task->id, [
         'name' => '',
@@ -83,7 +83,7 @@ test('user cannot update task with invalid data', function () {
     $response->assertJsonValidationErrors('name');
 });
 
-test('user can toggle task completion', function () {
+test('guest can toggle task completion', function () {
     $task = \App\Models\Task::factory()->create([ 'is_completed' => false ]);
     $response = $this->patchJson('/api/v1/tasks/'.$task->id.'/complete', [
         'is_completed' => true,
@@ -94,7 +94,7 @@ test('user can toggle task completion', function () {
     ]);
 });
 
-test('user cannot toggle task completion with invalid data', function () {
+test('guest cannot toggle task completion with invalid data', function () {
     $task = \App\Models\Task::factory()->create([ 'is_completed' => false ]);
     $response = $this->patchJson('/api/v1/tasks/'.$task->id.'/complete', [
         'is_completed' => 'yes',
@@ -103,7 +103,7 @@ test('user cannot toggle task completion with invalid data', function () {
     $response->assertJsonValidationErrors('is_completed');
 });
 
-test('user can delete task', function () {
+test('guest can delete task', function () {
     $task = \App\Models\Task::factory()->create();
     $response = $this->deleteJson('/api/v1/tasks/'.$task->id);
     $response->assertNoContent();
