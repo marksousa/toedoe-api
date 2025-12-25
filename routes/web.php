@@ -65,7 +65,7 @@ Route::get('/health', function () {
 });
 
 Route::prefix('auth')->group(function () {
-    Route::post('login', \App\Http\Controllers\Auth\LoginController::class);
+    Route::post('/login', \App\Http\Controllers\Auth\LoginController::class);
     Route::post('/register', \App\Http\Controllers\Auth\RegisterController::class);
     Route::post('/logout', \App\Http\Controllers\Auth\LogoutController::class)->middleware('auth');
 });

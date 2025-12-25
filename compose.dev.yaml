@@ -8,7 +8,7 @@ services:
       - ./docker/development/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       # Map port 80 inside the container to the port specified by 'NGINX_PORT' on the host machine
-      - "80:80"
+      - "8080:80"
     environment:
       - NGINX_HOST=localhost
     networks:
@@ -43,7 +43,7 @@ services:
       - laravel-development
     depends_on:
       postgres:
-        condition: service_started  # Wait for postgres to start
+        condition: service_healthy  # Wait for postgres to start
 
   workspace:
    # For the workspace service, we will also create a custom image to install and setup all the necessary stuff.
@@ -70,6 +70,9 @@ services:
       - ./docker/development/aliases/my_aliases.sh:/home/www/.bash_aliases:ro
     networks:
       - laravel-development
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   postgres:
     image: postgres:16
@@ -83,6 +86,12 @@ services:
       - postgres-data-development:/var/lib/postgresql/data
     networks:
       - laravel-development
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laravel -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   redis:
     image: redis:alpine
